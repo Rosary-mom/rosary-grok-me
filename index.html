@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a237e">
+<title>Rosary.grok.me</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#0d1b2a;--card:#1b263b;--accent:#c9a227;--gold:#e8d5a3;--text:#e0e1dd;--muted:#778da9;--rose:#9b2335;--deep:#1a237e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;line-height:1.5}
+.app{max-width:480px;margin:0 auto;padding:1rem;padding-bottom:5rem}
+header{text-align:center;padding:1.5rem 0 1rem}
+header h1{font-size:1.6rem;font-weight:300;letter-spacing:.08em;color:var(--gold)}
+header h1 span{color:var(--accent);font-weight:600}
+header p{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+.quote{background:linear-gradient(135deg,#1a237e22,#9b233522);border:1px solid #c9a22744;border-radius:12px;padding:1rem;margin:1rem 0 1.5rem;font-size:.9rem;font-style:italic;color:var(--gold);text-align:center}
+.quote small{display:block;margin-top:.5rem;font-size:.7rem;color:var(--muted);font-style:normal}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;background:var(--card);border-radius:12px;padding:.3rem}
+.tab{flex:1;text-align:center;padding:.6rem .4rem;font-size:.78rem;border-radius:9px;cursor:pointer;color:var(--muted);border:none;background:transparent}
+.tab.active{background:var(--deep);color:var(--gold);font-weight:600}
+.panel{display:none}.panel.active{display:block}
+.mystery-select{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.2rem}
+.mystery-btn{background:var(--card);border:1px solid #ffffff11;color:var(--text);padding:.7rem .5rem;border-radius:10px;font-size:.8rem;cursor:pointer}
+.mystery-btn.active{border-color:var(--accent);background:#1a237e55;color:var(--gold)}
+.bead-area{text-align:center;padding:1.5rem 0}
+.current-prayer{font-size:1.1rem;color:var(--gold);margin-bottom:.8rem;min-height:2.6rem}
+.bead-count{font-size:2.8rem;font-weight:200;color:var(--accent)}
+.bead-label{font-size:.75rem;color:var(--muted)}
+.bead-ring{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;max-width:280px;margin:1.2rem auto}
+.bead{width:14px;height:14px;border-radius:50%;background:#334155}
+.bead.done{background:var(--accent);box-shadow:0 0 8px #c9a22766}
+.bead.current{background:var(--rose);transform:scale(1.35)}
+.controls{display:flex;gap:.8rem;justify-content:center;margin-top:1.2rem}
+.btn{background:var(--deep);color:var(--gold);border:1px solid #c9a22755;padding:.7rem 1.4rem;border-radius:999px;font-size:.9rem;cursor:pointer}
+.btn.primary{background:var(--rose);border-color:#9b2335;color:#fff}
+.btn.ghost{background:transparent;color:var(--muted)}
+.reflect-card{background:var(--card);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+.reflect-card h3{font-size:.95rem;color:var(--gold);margin-bottom:.6rem}
+textarea{width:100%;min-height:90px;background:#0d1b2a;border:1px solid #ffffff15;border-radius:10px;color:var(--text);padding:.8rem;font-size:.9rem;resize:vertical;font-family:inherit}
+.save-btn{margin-top:.7rem;width:100%}
+.history-item{background:#0d1b2a;border-radius:10px;padding:.8rem;margin-bottom:.5rem;font-size:.85rem}
+.history-item time{display:block;font-size:.7rem;color:var(--muted);margin-bottom:.3rem}
+.balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.stat{background:var(--card);border-radius:12px;padding:1rem;text-align:center}
+.stat .num{font-size:1.8rem;color:var(--accent);font-weight:300}
+.stat .label{font-size:.7rem;color:var(--muted);margin-top:.2rem}
+.prompt{background:linear-gradient(135deg,#1a237e33,#9b233533);border-radius:12px;padding:1rem;margin:1.2rem 0;text-align:center;font-size:.9rem}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0d1b2acc;backdrop-filter:blur(12px);border-top:1px solid #ffffff10;padding:.6rem;text-align:center;font-size:.65rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Rosary<span>.grok.me</span></h1>
+<p>Heiliger Rosenkranz · Gegebene Zeit</p>
+</header>
+<div class="quote">
+„Nicht uns steht es zu, über alle Gezeiten der Welt zu herrschen,<br>
+sondern nur darüber zu entscheiden, was wir mit der Zeit tun,<br>
+die uns gegeben ist.“
+<small>— Gandalf · Magnifica Humanitas 47</small>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="rosary">Rosenkranz</button>
+<button class="tab" data-tab="reflect">Reflexion</button>
+<button class="tab" data-tab="balance">Balance</button>
+</div>
+<div id="rosary" class="panel active">
+<div class="mystery-select">
+<button class="mystery-btn active">Freudenhafte</button>
+<button class="mystery-btn">Lichtreiche</button>
+<button class="mystery-btn">Schmerzhafte</button>
+<button class="mystery-btn">Glorreiche</button>
+</div>
+<div class="bead-area">
+<div class="current-prayer" id="prayerText">Kreuzzeichen · Glaubensbekenntnis</div>
+<div class="bead-count" id="beadNum">0</div>
+<div class="bead-label">von 59 Perlen</div>
+<div class="bead-ring" id="beadRing"></div>
+<div class="controls">
+<button class="btn ghost" id="resetBtn">Zurücksetzen</button>
+<button class="btn primary" id="nextBtn">Nächste Perle</button>
+</div>
+</div>
+</div>
+<div id="reflect" class="panel">
+<div class="reflect-card">
+<h3>Was tust du mit der dir gegebenen Zeit?</h3>
+<textarea id="reflectText" placeholder="Heute habe ich entschieden…"></textarea>
+<button class="btn primary save-btn" id="saveReflect">Speichern</button>
+</div>
+<div id="history"></div>
+</div>
+<div id="balance" class="panel">
+<div class="balance-grid">
+<div class="stat"><div class="num" id="rosaryCount">0</div><div class="label">Rosenkränze<br>diese Woche</div></div>
+<div class="stat"><div class="num" id="studyMin">0</div><div class="label">Minuten Studium</div></div>
+</div>
+<div class="prompt">
+Auch das Studium ist Teil der dir gegebenen Zeit.<br>
+Ein Rosenkranz kann den Geist klären.<br><br>
+<button class="btn" id="addStudy">+ 25 Min Studium</button>
+</div>
+<div class="reflect-card">
+<h3>Intention für heute</h3>
+<textarea id="intention" placeholder="Für wen oder was bete ich heute?"></textarea>
+<button class="btn primary save-btn" id="saveIntention">Intention setzen</button>
+</div>
+</div>
+</div>
+<footer>Rosary.grok.me · im Geist von Magnifica Humanitas · offline & lokal</footer>
+<script>
+const steps=["Kreuzzeichen","Glaubensbekenntnis","Vaterunser","3 Ave (Glaube·Hoffnung·Liebe)","Ehre sei dem Vater","1. Geheimnis – betrachte es","Vaterunser","1.Ave","2.Ave","3.Ave","4.Ave","5.Ave","6.Ave","7.Ave","8.Ave","9.Ave","10.Ave","Ehre","Fatima","2. Geheimnis","Vaterunser","1.Ave","2.Ave","3.Ave","4.Ave","5.Ave","6.Ave","7.Ave","8.Ave","9.Ave","10.Ave","Ehre","Fatima","3. Geheimnis","Vaterunser","1.Ave","2.Ave","3.Ave","4.Ave","5.Ave","6.Ave","7.Ave","8.Ave","9.Ave","10.Ave","Ehre","Fatima","4. Geheimnis","Vaterunser","1.Ave","2.Ave","3.Ave","4.Ave","5.Ave","6.Ave","7.Ave","8.Ave","9.Ave","10.Ave","Ehre","Fatima","5. Geheimnis","Vaterunser","1.Ave","2.Ave","3.Ave","4.Ave","5.Ave","6.Ave","7.Ave","8.Ave","9.Ave","10.Ave","Ehre","Fatima","Salve Regina","Schluss · Kreuzzeichen"];
+let current=0;
+let stats=JSON.parse(localStorage.getItem("rosary_stats")||'{"week":0,"study":0,"reflections":[]}');
+function renderBeads(){const ring=document.getElementById("beadRing");ring.innerHTML="";for(let i=0;i<59;i++){const b=document.createElement("div");b.className="bead"+(i<current?" done":"")+(i===current?" current":"");ring.appendChild(b)}document.getElementById("beadNum").textContent=current;document.getElementById("prayerText").textContent=steps[current]||"Vollendet · Deo gratias"}
+document.getElementById("nextBtn").onclick=()=>{if(current<steps.length-1){current++;renderBeads();if(current===steps.length-1){stats.week=(stats.week||0)+1;localStorage.setItem("rosary_stats",JSON.stringify(stats));updateStats()}}};
+document.getElementById("resetBtn").onclick=()=>{current=0;renderBeads()};
+document.querySelectorAll(".tab").forEach(tab=>{tab.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));tab.classList.add("active");document.getElementById(tab.dataset.tab).classList.add("active")}});
+document.getElementById("saveReflect").onclick=()=>{const text=document.getElementById("reflectText").value.trim();if(!text)return;stats.reflections=stats.reflections||[];stats.reflections.unshift({t:new Date().toLocaleString("de-DE"),text});if(stats.reflections.length>20)stats.reflections.pop();localStorage.setItem("rosary_stats",JSON.stringify(stats));document.getElementById("reflectText").value="";renderHistory()};
+function renderHistory(){const h=document.getElementById("history");h.innerHTML=(stats.reflections||[]).map(r=>`<div class="history-item"><time>${r.t}</time>${r.text}</div>`).join("")||"<p style='color:var(--muted);font-size:.85rem;text-align:center;margin-top:1rem'>Noch keine Einträge</p>"}
+document.getElementById("addStudy").onclick=()=>{stats.study=(stats.study||0)+25;localStorage.setItem("rosary_stats",JSON.stringify(stats));updateStats()};
+document.getElementById("saveIntention").onclick=()=>{const t=document.getElementById("intention").value.trim();if(t){localStorage.setItem("rosary_intention",t);alert("Intention gesetzt.")}};
+function updateStats(){document.getElementById("rosaryCount").textContent=stats.week||0;document.getElementById("studyMin").textContent=stats.study||0}
+renderBeads();renderHistory();updateStats();
+const saved=localStorage.getItem("rosary_intention");if(saved)document.getElementById("intention").value=saved;
+</script>
+</body>
+</html>

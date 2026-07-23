@@ -1,0 +1,20 @@
+{
+  "name": "Rosary.grok.me",
+  "short_name": "Rosary",
+  "description": "Heiliger Rosenkranz · Gegebene Zeit. Im Geist von Magnifica Humanitas und Gandalf.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#1a237e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>✝️</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "de",
+  "categories": ["lifestyle", "education", "religion"]
+}
